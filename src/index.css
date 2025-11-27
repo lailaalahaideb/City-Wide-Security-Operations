@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 216 28% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 217 28% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 217 28% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 189 97% 55%;
+    --primary-foreground: 217 28% 7%;
+
+    --secondary: 217 28% 14%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 28% 14%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 189 97% 55%;
+    --accent-foreground: 217 28% 7%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 217 28% 7%;
+
+    --success: 142 76% 36%;
+    --warning: 38 92% 50%;
+    --success-foreground: 210 40% 98%;
+
+    --border: 217 28% 18%;
+    --input: 217 28% 18%;
+    --ring: 189 97% 55%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 217 28% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 189 97% 55%;
+    --sidebar-primary-foreground: 217 28% 7%;
+    --sidebar-accent: 217 28% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 28% 16%;
+    --sidebar-ring: 189 97% 55%;
+
+    --chart-1: 189 97% 55%;
+    --chart-2: 142 76% 36%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 0 84% 60%;
+    --chart-5: 271 91% 65%;
+
+    --gradient-cyber: linear-gradient(135deg, hsl(189, 97%, 55%) 0%, hsl(217, 28%, 14%) 100%);
+    --glow-primary: 0 0 20px hsl(189 97% 55% / 0.5);
+    --glow-critical: 0 0 20px hsl(0 84% 60% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre, .mono {
+    @apply font-mono;
+  }
+}
+
+@layer utilities {
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-critical {
+    box-shadow: var(--glow-critical);
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 10px hsl(189 97% 55% / 0.5);
+    }
+    50% {
+      opacity: 0.8;
+      box-shadow: 0 0 20px hsl(189 97% 55% / 0.7);
+    }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out;
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
